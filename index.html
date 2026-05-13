@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>เติมเงินอัตโนมัติ</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 20px; background: #f4f4f4; }
+        .box { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        input { width: 80%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
+        button { background: #ff5722; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>ระบบเติมเงินอัตโนมัติ</h2>
+        <p>เบอร์รับเงิน: 0658805208</p>
+        <input type="text" id="voucher" placeholder="วางลิงก์ซองอั่งเปาที่นี่">
+        <br>
+        <button onclick="sendVoucher()">ยืนยันการเติมเงิน</button>
+        <p id="msg"></p>
+    </div>
+    <script>
+        async function sendVoucher() {
+            const url = document.getElementById('voucher').value;
+            const msg = document.getElementById('msg');
+            msg.innerText = "กำลังตรวจสอบ...";
+            const res = await fetch('/redeem', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ voucher_url: url })
+            });
+            const data = await res.json();
+            msg.innerText = data.message;
+        }
+    </script>
+</body>
+</html>
